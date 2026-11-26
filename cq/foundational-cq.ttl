@@ -1,0 +1,273 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xdm#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XDM 3.1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, information items, and datatype values. An atomic value is an item. A node is not an information item. A sequence is not a node-set. A node is not an element."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xdm#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xdm#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-imports-infoset> a cq:Question ;
+    cq:id "imports-infoset" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xdm#> owl:imports <https://hiltonroscoe.com/ns/gufo/infoset#information-items> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-imports-values> a cq:Question ;
+    cq:id "imports-datatype-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xdm#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-element-is-item> a cq:Question ;
+    cq:id "element-node-is-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xdm:exampleElementNode a xdm:Item , xdm:Node , xdm:Sequence }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-document-is-node> a cq:Question ;
+    cq:id "document-node-is-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK {
+          xdm:exampleDocumentNode a xdm:Node ,
+            <https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode>
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-atom-is-item> a cq:Question ;
+    cq:id "atomic-value-is-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xdm:exampleAtom a xsddt:AtomicValue , xdm:Item }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-untyped-is-type> a cq:Question ;
+    cq:id "untyped-atomic-is-type" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xdm:untypedAtomic a gufo:Type }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-map-is-function> a cq:Question ;
+    cq:id "map-is-function" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xdm:exampleMap a xdm:FunctionItem , xdm:Item }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-array-is-function> a cq:Question ;
+    cq:id "array-is-function" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xdm:exampleArray a xdm:FunctionItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-element-aligns-xml> a cq:Question ;
+    cq:id "element-aligns-with-xml-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xdm:ElementNode markup:alignsWith xml1:Element }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-element-aligns-xpath> a cq:Question ;
+    cq:id "element-aligns-with-xpath-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xdm:ElementNode markup:alignsWith xpath:ElementNode }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-element-aligns-infoset> a cq:Question ;
+    cq:id "element-aligns-with-information-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xdm:ElementNode markup:alignsWith infoset:ElementInformationItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-sequence-aligns> a cq:Question ;
+    cq:id "sequence-aligns-with-node-set" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xdm:Sequence markup:alignsWith xpath:NodeSet }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-construction> a cq:Question ;
+    cq:id "construction-is-mapping" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xdm:exampleConstruction a xdm:InfosetConstruction }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-node-disjoint-item> a cq:Question ;
+    cq:id "node-disjoint-information-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xdm:Node ;
+    cq:right infoset:InformationItem .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-node-disjoint-atom> a cq:Question ;
+    cq:id "node-disjoint-atomic-value" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xdm:Node ;
+    cq:right xsddt:AtomicValue .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-function-disjoint-node> a cq:Question ;
+    cq:id "function-disjoint-node" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xdm:FunctionItem ;
+    cq:right xdm:Node .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-map-disjoint-array> a cq:Question ;
+    cq:id "map-disjoint-array" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xdm:MapItem ;
+    cq:right xdm:ArrayItem .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-element-disjoint-attribute> a cq:Question ;
+    cq:id "element-disjoint-attribute" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xdm:ElementNode ;
+    cq:right xdm:AttributeNode .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-node-not-infoset> a cq:Question ;
+    cq:id "node-individual-not-information-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xdm#probe-node-item> a owl:Ontology .
+        xdm:exampleElementNode a infoset:InformationItem .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-not-xml-element> a cq:Question ;
+    cq:id "element-not-xml-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xdm#probe-xml-element> a owl:Ontology .
+        xdm:ElementNode rdfs:subClassOf xml1:Element .
+        xml1:Element owl:disjointWith xdm:Node .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-not-xpath-element> a cq:Question ;
+    cq:id "element-not-xpath-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xdm#probe-xpath-element> a owl:Ontology .
+        xdm:ElementNode rdfs:subClassOf xpath:ElementNode .
+        xpath:ElementNode owl:disjointWith xdm:Node .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#cq-not-nodeset> a cq:Question ;
+    cq:id "sequence-not-node-set" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xdm#probe-nodeset> a owl:Ontology .
+        xdm:Sequence rdfs:subClassOf xpath:NodeSet .
+        xpath:NodeSet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xdm:hasMember ;
+            owl:allValuesFrom xdm:Node
+        ] .
+        """ .

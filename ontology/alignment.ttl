@@ -1,0 +1,38 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xmlid: <https://hiltonroscoe.com/ns/gufo/xmlid#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. markup:alignsWith is not declared again.
+# No owl:imports of XML, Namespaces, xml:id, or XPath 1.0.
+# No subclass of those classes. This module does not import the spine IRI.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XDM 3.1 alignment"@en ;
+    rdfs:comment "Same idea, different constraints. A node is not an element, not an information item, and not an XPath 1.0 node. A sequence is not a node-set."@en .
+
+xdm:DocumentNode markup:alignsWith xml1:Document .
+xdm:DocumentNode markup:alignsWith infoset:DocumentInformationItem .
+xdm:ElementNode markup:alignsWith xml1:Element .
+xdm:ElementNode markup:alignsWith xpath:ElementNode .
+xdm:ElementNode markup:alignsWith infoset:ElementInformationItem .
+xdm:AttributeNode markup:alignsWith xml1:Attribute .
+xdm:AttributeNode markup:alignsWith infoset:AttributeInformationItem .
+xdm:XmlIdAttributeNode markup:alignsWith xmlid:XmlIdAttribute .
+xdm:NamespaceNode markup:alignsWith infoset:NamespaceInformationItem .
+xdm:NamespaceNode markup:alignsWith xmlns:PrefixBinding .
+xdm:ProcessingInstructionNode markup:alignsWith xml1:ProcessingInstruction .
+xdm:ProcessingInstructionNode markup:alignsWith infoset:ProcessingInstructionInformationItem .
+xdm:CommentNode markup:alignsWith xml1:Comment .
+xdm:CommentNode markup:alignsWith infoset:CommentInformationItem .
+xdm:TextNode markup:alignsWith xml1:Character .
+xdm:TextNode markup:alignsWith infoset:CharacterInformationItem .
+xdm:Sequence markup:alignsWith xpath:NodeSet .
+xdm:ExpandedQName markup:alignsWith xmlns:ExpandedName .

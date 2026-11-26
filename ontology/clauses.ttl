@@ -1,0 +1,451 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#clauses> a owl:Ontology ;
+    dc:title "gUFO XDM 3.1 clause manifest"@en ;
+    rdfs:comment "Leaf-clause enumeration. Numbers and headings only. Not part of the reasoned ontology."@en .
+
+xdm:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Concepts"@en .
+
+xdm:Clause-2_7 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "Schema information"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.7 Schema information"@en .
+
+xdm:Clause-2_8 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "Other items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2.8 Other items"@en .
+
+xdm:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Data model construction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Data model construction"@en .
+
+xdm:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Accessors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Accessors"@en .
+
+xdm:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "6 Nodes"@en .
+
+xdm:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+xdm:Clause-2_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Node identity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Node identity"@en .
+
+xdm:Clause-2_4 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Document order"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Document order"@en .
+
+xdm:Clause-2_5 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Sequences"@en .
+
+xdm:Clause-2_6 a cov:Clause ;
+    cov:parentClause xdm:Clause-2 ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "Namespace names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 Namespace names"@en .
+
+xdm:Clause-2_7_1 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.1" ;
+    cov:clauseTitle "Representation of types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.1 Representation of types"@en .
+
+xdm:Clause-2_7_2 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.2" ;
+    cov:clauseTitle "Predefined types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.2 Predefined types"@en .
+
+xdm:Clause-2_7_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.3" ;
+    cov:clauseTitle "XML and XSD versions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.3 XML and XSD versions"@en .
+
+xdm:Clause-2_7_4 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.4" ;
+    cov:clauseTitle "Type system"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.4 Type system"@en .
+
+xdm:Clause-2_7_5 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.5" ;
+    cov:clauseTitle "Atomic values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.5 Atomic values"@en .
+
+xdm:Clause-2_7_6 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.6" ;
+    cov:clauseTitle "String values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.6 String values"@en .
+
+xdm:Clause-2_7_7 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_7 ;
+    cov:clauseNumber "2.7.7" ;
+    cov:clauseTitle "Negative zero"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7.7 Negative zero"@en .
+
+xdm:Clause-2_8_1 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_8 ;
+    cov:clauseNumber "2.8.1" ;
+    cov:clauseTitle "Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8.1 Functions"@en .
+
+xdm:Clause-2_8_2 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_8 ;
+    cov:clauseNumber "2.8.2" ;
+    cov:clauseTitle "Map items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8.2 Map items"@en .
+
+xdm:Clause-2_8_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-2_8 ;
+    cov:clauseNumber "2.8.3" ;
+    cov:clauseTitle "Array items"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8.3 Array items"@en .
+
+xdm:Clause-3_1 a cov:Clause ;
+    cov:parentClause xdm:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "Direct construction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 Direct construction"@en .
+
+xdm:Clause-3_2 a cov:Clause ;
+    cov:parentClause xdm:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Construction from an infoset"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Construction from an infoset"@en .
+
+xdm:Clause-3_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "Construction from a PSVI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 Construction from a PSVI"@en .
+
+xdm:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Infoset mapping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4 Infoset mapping"@en .
+
+xdm:Clause-5_1 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "attributes accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 attributes accessor"@en .
+
+xdm:Clause-5_2 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "base-uri accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 base-uri accessor"@en .
+
+xdm:Clause-5_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "children accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3 children accessor"@en .
+
+xdm:Clause-5_4 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "document-uri accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 document-uri accessor"@en .
+
+xdm:Clause-5_5 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "is-id accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5 is-id accessor"@en .
+
+xdm:Clause-5_6 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "is-idrefs accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6 is-idrefs accessor"@en .
+
+xdm:Clause-5_7 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "namespace-nodes accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7 namespace-nodes accessor"@en .
+
+xdm:Clause-5_8 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.8" ;
+    cov:clauseTitle "nilled accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.8 nilled accessor"@en .
+
+xdm:Clause-5_9 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.9" ;
+    cov:clauseTitle "node-kind accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.9 node-kind accessor"@en .
+
+xdm:Clause-5_10 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.10" ;
+    cov:clauseTitle "node-name accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.10 node-name accessor"@en .
+
+xdm:Clause-5_11 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.11" ;
+    cov:clauseTitle "parent accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.11 parent accessor"@en .
+
+xdm:Clause-5_12 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.12" ;
+    cov:clauseTitle "string-value accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.12 string-value accessor"@en .
+
+xdm:Clause-5_13 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.13" ;
+    cov:clauseTitle "type-name accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.13 type-name accessor"@en .
+
+xdm:Clause-5_14 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.14" ;
+    cov:clauseTitle "typed-value accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.14 typed-value accessor"@en .
+
+xdm:Clause-5_15 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.15" ;
+    cov:clauseTitle "unparsed-entity-public-id accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.15 unparsed-entity-public-id accessor"@en .
+
+xdm:Clause-5_16 a cov:Clause ;
+    cov:parentClause xdm:Clause-5 ;
+    cov:clauseNumber "5.16" ;
+    cov:clauseTitle "unparsed-entity-system-id accessor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.16 unparsed-entity-system-id accessor"@en .
+
+xdm:Clause-6_1 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Document nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 Document nodes"@en .
+
+xdm:Clause-6_2 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Element nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.2 Element nodes"@en .
+
+xdm:Clause-6_3 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Attribute nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.3 Attribute nodes"@en .
+
+xdm:Clause-6_4 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.4" ;
+    cov:clauseTitle "Namespace nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.4 Namespace nodes"@en .
+
+xdm:Clause-6_5 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.5" ;
+    cov:clauseTitle "Processing instruction nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.5 Processing instruction nodes"@en .
+
+xdm:Clause-6_6 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.6" ;
+    cov:clauseTitle "Comment nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.6 Comment nodes"@en .
+
+xdm:Clause-6_7 a cov:Clause ;
+    cov:parentClause xdm:Clause-6 ;
+    cov:clauseNumber "6.7" ;
+    cov:clauseTitle "Text nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.7 Text nodes"@en .
+
+xdm:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7 Conformance"@en .
+
+xdm:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "XML Information Set conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A XML Information Set conformance"@en .

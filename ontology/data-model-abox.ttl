@@ -1,0 +1,66 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the competency questions.
+# Imports the data-model module so property triples are property assertions.
+# The module IRI is not the shared-owner IRI.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#data-model-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#data-model> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO XDM 3.1 examples"@en ;
+    rdfs:comment "One node, one atomic value, one sequence, one map, one array, and one infoset construction."@en .
+
+xdm:exampleName a xdm:ExpandedQName ;
+    xdm:localName "note" ;
+    xdm:namespaceName "http://example.test/ns" .
+
+xdm:exampleDocumentNode a xdm:DocumentNode ;
+    xdm:children xdm:exampleElementNode ;
+    xdm:documentUri "http://example.test/note"^^xsd:anyURI .
+
+xdm:exampleElementNode a xdm:ElementNode ;
+    xdm:nodeName xdm:exampleName ;
+    xdm:stringValue "note" ;
+    xdm:parent xdm:exampleDocumentNode ;
+    xdm:typedValue xdm:exampleAtom .
+
+xdm:exampleAtom a xsddt:AtomicValue ;
+    xsddt:hasDatatype xdm:untypedAtomic .
+
+xdm:exampleFunction a xdm:FunctionItem .
+
+xdm:exampleMap a xdm:MapItem ;
+    xdm:entryKey xdm:exampleAtom ;
+    xdm:entryValue xdm:exampleSequence .
+
+xdm:exampleArray a xdm:ArrayItem ;
+    xdm:arrayMember xdm:exampleSequence .
+
+xdm:exampleSequence a xdm:Sequence ;
+    xdm:hasMember xdm:exampleElementNode , xdm:exampleAtom .
+
+xdm:exampleIdAttribute a xdm:XmlIdAttributeNode .
+
+xdm:exampleConstruction a xdm:InfosetConstruction ;
+    xdm:sourceItem infoset:exampleElementItem ;
+    xdm:resultNode xdm:exampleElementNode .
+
+xdm:exampleMapping a xdm:InfosetMapping ;
+    xdm:sourceNode xdm:exampleElementNode ;
+    xdm:resultItem infoset:exampleElementItem .
+
+xdm:exampleProcessor a xdm:XdmProcessor .
+
+xdm:xdm31Language a xdm:XdmLanguage .
+
+xdm:xdm31Recommendation a xdm:XdmRecommendation ;
+    markup:defines xdm:xdm31Language .

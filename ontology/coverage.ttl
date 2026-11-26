@@ -1,0 +1,276 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#coverage> a owl:Ontology ;
+    dc:title "gUFO XDM 3.1 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+xdm:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:XdmRecommendation ;
+    cov:addressedBy xdm:XdmLanguage ;
+    rdfs:label "1 coverage"@en .
+
+xdm:Coverage-2_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:Node ;
+    rdfs:label "2.3 coverage"@en .
+
+xdm:Coverage-2_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:precedes ;
+    rdfs:label "2.4 coverage"@en .
+
+xdm:Coverage-2_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:Sequence ;
+    cov:addressedBy xdm:Item ;
+    rdfs:label "2.5 coverage"@en .
+
+xdm:Coverage-2_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:ExpandedQName ;
+    rdfs:label "2.6 coverage"@en .
+
+xdm:Coverage-2_7_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:ExpandedQName ;
+    rdfs:label "2.7.1 coverage"@en .
+
+xdm:Coverage-2_7_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:untyped ;
+    cov:addressedBy xdm:untypedAtomic ;
+    rdfs:label "2.7.2 coverage"@en .
+
+xdm:Coverage-2_7_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The recommendation recommends one XML definition and one XSD definition and does not require them. A conflict is implementation-dependent. Atomic values here are the XSD 1.1 value individuals. A node is not an element of either XML edition." ;
+    rdfs:label "2.7.3 coverage"@en .
+
+xdm:Coverage-2_7_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:Item ;
+    rdfs:label "2.7.4 coverage"@en .
+
+xdm:Coverage-2_7_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xsddt#AtomicValue> ;
+    rdfs:label "2.7.5 coverage"@en .
+
+xdm:Coverage-2_7_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:stringValue ;
+    rdfs:label "2.7.6 coverage"@en .
+
+xdm:Coverage-2_7_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.7.7" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Negative zero is an IEEE 754-2008 float or double value. This ontology does not pin IEEE 754-2008 and does not declare a second float datatype beside the datatype owner." ;
+    rdfs:label "2.7.7 coverage"@en .
+
+xdm:Coverage-2_8_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:FunctionItem ;
+    rdfs:label "2.8.1 coverage"@en .
+
+xdm:Coverage-2_8_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:MapItem ;
+    rdfs:label "2.8.2 coverage"@en .
+
+xdm:Coverage-2_8_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.8.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:ArrayItem ;
+    rdfs:label "2.8.3 coverage"@en .
+
+xdm:Coverage-3_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Direct construction is a constructor in the host language. The node it builds is one of the seven node classes. Constructor syntax is not a second class in this data model." ;
+    rdfs:label "3.1 coverage"@en .
+
+xdm:Coverage-3_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:InfosetConstruction ;
+    rdfs:label "3.2 coverage"@en .
+
+xdm:Coverage-3_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Construction from a PSVI follows schema assessment. The recommendation cites structures dated 28 October 2004 and structures dated 5 April 2012. A conflict between those editions is implementation-dependent. Neither structures ontology is imported. The typed value of an assessed node remains an atomic value." ;
+    rdfs:label "3.3 coverage"@en .
+
+xdm:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:InfosetMapping ;
+    rdfs:label "4 coverage"@en .
+
+xdm:Coverage-5_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:attributes ;
+    rdfs:label "5.1 coverage"@en .
+
+xdm:Coverage-5_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:baseUri ;
+    rdfs:label "5.2 coverage"@en .
+
+xdm:Coverage-5_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:children ;
+    rdfs:label "5.3 coverage"@en .
+
+xdm:Coverage-5_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:documentUri ;
+    rdfs:label "5.4 coverage"@en .
+
+xdm:Coverage-5_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:isId ;
+    rdfs:label "5.5 coverage"@en .
+
+xdm:Coverage-5_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:isIdrefs ;
+    rdfs:label "5.6 coverage"@en .
+
+xdm:Coverage-5_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:namespaceNodes ;
+    rdfs:label "5.7 coverage"@en .
+
+xdm:Coverage-5_8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:nilled ;
+    rdfs:label "5.8 coverage"@en .
+
+xdm:Coverage-5_9 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.9" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:Node ;
+    rdfs:label "5.9 coverage"@en .
+
+xdm:Coverage-5_10 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.10" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:nodeName ;
+    rdfs:label "5.10 coverage"@en .
+
+xdm:Coverage-5_11 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.11" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:parent ;
+    rdfs:label "5.11 coverage"@en .
+
+xdm:Coverage-5_12 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.12" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:stringValue ;
+    rdfs:label "5.12 coverage"@en .
+
+xdm:Coverage-5_13 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.13" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:typeName ;
+    rdfs:label "5.13 coverage"@en .
+
+xdm:Coverage-5_14 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.14" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:typedValue ;
+    rdfs:label "5.14 coverage"@en .
+
+xdm:Coverage-5_15 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.15" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:unparsedEntityPublicId ;
+    rdfs:label "5.15 coverage"@en .
+
+xdm:Coverage-5_16 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.16" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:unparsedEntitySystemId ;
+    rdfs:label "5.16 coverage"@en .
+
+xdm:Coverage-6_1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy <https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode> ;
+    rdfs:label "6.1 coverage"@en .
+
+xdm:Coverage-6_2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:ElementNode ;
+    rdfs:label "6.2 coverage"@en .
+
+xdm:Coverage-6_3 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:AttributeNode ;
+    rdfs:label "6.3 coverage"@en .
+
+xdm:Coverage-6_4 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:NamespaceNode ;
+    rdfs:label "6.4 coverage"@en .
+
+xdm:Coverage-6_5 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:ProcessingInstructionNode ;
+    rdfs:label "6.5 coverage"@en .
+
+xdm:Coverage-6_6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.6" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:CommentNode ;
+    rdfs:label "6.6 coverage"@en .
+
+xdm:Coverage-6_7 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:TextNode ;
+    rdfs:label "6.7 coverage"@en .
+
+xdm:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:XdmProcessor ;
+    rdfs:label "7 coverage"@en .
+
+xdm:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "encoded" ;
+    cov:addressedBy xdm:InfosetConstruction ;
+    rdfs:label "A coverage"@en .

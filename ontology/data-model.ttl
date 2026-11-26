@@ -1,0 +1,504 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any class.
+#
+# Information set, 4 February 2004. Edition match. The items are imported
+# from https://hiltonroscoe.com/ns/gufo/infoset#information-items and are
+# not redeclared. A node is not a subclass of an information item.
+# Construction from an infoset, and the reverse mapping, are mappings.
+#
+# XSD 1.1 Part 2, 5 April 2012. The value module is imported. Atomic values
+# are xsddt:AtomicValue. Datatypes are gufo:Type. xs:untyped and
+# xs:untypedAtomic are the two type names this recommendation adds.
+# yearMonthDuration and dayTimeDuration stay in the datatype ontology.
+#
+# XML 1.0 Fifth Edition, 26 November 2008. Edition match. Not an import.
+# A node is not an element. Alignment is in ontology/alignment.ttl.
+#
+# Namespaces 1.0, 8 December 2009, and Namespaces 1.1, 16 August 2006.
+# Both are cited. Neither is imported. A namespace name is a character string.
+#
+# xml:id 1.0, 9 September 2005. Edition match. Not an import. The id-bearing
+# attribute node aligns with the intrinsic mode and is not a subclass of it.
+#
+# XPath 1.0, 16 November 1999. A sequence replaces a node-set and is not a
+# subclass of it. An element node is not a subclass of an element node of
+# that edition. Alignment only.
+#
+# XPath 3.1, 21 March 2017. No ontology. The static context and the dynamic
+# context are not classes here. Function-signature subtyping is not axiomatized.
+#
+# Functions and Operators 3.1 and Serialization 3.1. Not imported.
+# A function item is a class of this data model. A callable body is not an axiom.
+#
+# This module does not owl:imports the spine IRI. That IRI is the shared owner.
+# The gate copies these axioms into the spine.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#data-model> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO XDM 3.1 data model"@en ;
+    rdfs:comment """
+        Items, sequences, nodes, function items, maps, arrays, the two added datatypes,
+        and the infoset mapping. Particular, then stereotype, on every class that is not a type.
+        A datatype is a gufo:Type and is not an abstract individual.
+        Definitions are original wording. No specification quotation is copied.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Items and sequences
+# ---------------------------------------------------------------------------
+
+xdm:Item a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual , xdm:Sequence ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:unionOf ( xdm:Node xdm:FunctionItem xsddt:AtomicValue )
+    ] ;
+    rdfs:label "item"@en ;
+    skos:definition "A node, a function item, or an atomic value. The same individual is a sequence of length one."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Every atomic value is an item. The value class is the datatype owner's class."@en ;
+    cov:clauseNumber "2.5" .
+
+xdm:Sequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "sequence"@en ;
+    skos:definition "An ordered flat collection of zero or more items. A member is an item. A nested sequence is not a member."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of a node-set. A sequence may repeat an item and may hold an atomic value or a function item."@en ;
+    cov:clauseNumber "2.5" .
+
+xsddt:AtomicValue rdfs:subClassOf xdm:Item .
+
+xdm:Node owl:disjointWith xdm:FunctionItem , xsddt:AtomicValue , infoset:InformationItem .
+xdm:FunctionItem owl:disjointWith xsddt:AtomicValue .
+
+# ---------------------------------------------------------------------------
+# Nodes
+# ---------------------------------------------------------------------------
+
+xdm:Node a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Item ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:unionOf (
+            xdm:DocumentNode
+            xdm:ElementNode
+            xdm:AttributeNode
+            xdm:NamespaceNode
+            xdm:ProcessingInstructionNode
+            xdm:CommentNode
+            xdm:TextNode
+        )
+    ] ;
+    rdfs:label "node"@en ;
+    skos:definition "A node with its own identity, apart from its name and its string value."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a subclass of an information item, an XML element, or an element node of XPath 1.0."@en ;
+    cov:clauseNumber "2.3" .
+
+xdm:DocumentNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "document node"@en ;
+    skos:definition "A node that holds one tree of nodes."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an XML document and not a document information item."@en ;
+    cov:clauseNumber "6.1" .
+
+xdm:ElementNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "element node"@en ;
+    skos:definition "A node that has a name and may have child nodes, attributes, and namespace nodes."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an XML element."@en ;
+    cov:clauseNumber "6.2" .
+
+xdm:AttributeNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "attribute node"@en ;
+    skos:definition "A node that pairs a name with a string value and a typed value."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not an XML attribute and not an intrinsic mode."@en ;
+    cov:clauseNumber "6.3" .
+
+xdm:XmlIdAttributeNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:AttributeNode ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xdm:isId ;
+        owl:hasValue "true"^^xsd:boolean
+    ] ;
+    rdfs:label "xml id attribute node"@en ;
+    skos:definition "An attribute node whose is-id accessor is true."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The edition of xml:id matches. This node is not a subclass of the intrinsic mode that ontology assigns to an attribute."@en ;
+    cov:clauseNumber "5.5" .
+
+xdm:NamespaceNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "namespace node"@en ;
+    skos:definition "A node that records one prefix binding in scope on an element."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a prefix binding and not a namespace information item. Namespace 1.0 and Namespace 1.1 are both cited, so neither is a superclass."@en ;
+    cov:clauseNumber "6.4" .
+
+xdm:ProcessingInstructionNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "processing instruction node"@en ;
+    skos:definition "A node that carries a target name and an instruction string."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "6.5" .
+
+xdm:CommentNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "comment node"@en ;
+    skos:definition "A node that carries comment text."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType."@en ;
+    cov:clauseNumber "6.6" .
+
+xdm:TextNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Node ;
+    rdfs:label "text node"@en ;
+    skos:definition "A node that carries character data from the document."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a character information item."@en ;
+    cov:clauseNumber "6.7" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members (
+        xdm:DocumentNode
+        xdm:ElementNode
+        xdm:AttributeNode
+        xdm:NamespaceNode
+        xdm:ProcessingInstructionNode
+        xdm:CommentNode
+        xdm:TextNode
+    ) .
+
+xdm:ElementNode owl:disjointWith xdm:AttributeNode .
+
+# ---------------------------------------------------------------------------
+# Function items, maps, arrays
+# ---------------------------------------------------------------------------
+
+xdm:FunctionItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:Item ;
+    rdfs:label "function item"@en ;
+    skos:definition "An item that can be called. The callable body is not part of this class."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The static context and the dynamic context are not classes here. Signature subtyping belongs to XPath and is not an axiom. The function library is not imported."@en ;
+    cov:clauseNumber "2.8.1" .
+
+xdm:MapItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:FunctionItem ;
+    owl:disjointWith xdm:ArrayItem ;
+    rdfs:label "map"@en ;
+    skos:definition "A function item that pairs each atomic key with one value."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. A map is a function item."@en ;
+    cov:clauseNumber "2.8.2" .
+
+xdm:ArrayItem a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xdm:FunctionItem ;
+    rdfs:label "array"@en ;
+    skos:definition "A function item that holds an ordered list of members. A member may itself be a sequence."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. An array is a function item. Unlike a sequence, a member need not be flattened to a single item."@en ;
+    cov:clauseNumber "2.8.3" .
+
+# ---------------------------------------------------------------------------
+# Names and the two added datatypes
+# ---------------------------------------------------------------------------
+
+xdm:ExpandedQName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "expanded QName"@en ;
+    skos:definition "A name made of a namespace name and a local name. The prefix is not part of the name."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The namespace name is a character string. Processors are not required to check that it is a URI or an IRI."@en ;
+    cov:clauseNumber "2.6" .
+
+xdm:untyped a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:Datatype ;
+    xsddt:baseType xsddt:anyType ;
+    xsddt:hasVariety xsddt:absentVariety ;
+    rdfs:label "untyped"@en ;
+    skos:definition "The datatype of an element that has not been validated. Its base is anyType. No further derivation is added here."@en ;
+    rdfs:comment "Types, then Type. A datatype is not an abstract individual and is not a value. This is not a second copy of anyType."@en ;
+    cov:clauseNumber "2.7.2" .
+
+xdm:untypedAtomic a owl:Class , owl:NamedIndividual , gufo:Type , xsddt:AtomicDatatype , xsddt:OrdinaryDatatype ;
+    xsddt:baseType xsddt:anyAtomicType ;
+    xsddt:hasVariety xsddt:atomicVariety ;
+    rdfs:label "untyped atomic"@en ;
+    skos:definition "The atomic datatype of text that has not been given a more specific type. Its base is anyAtomicType."@en ;
+    rdfs:comment "Types, then Type. Not an atomic value and not a subclass of the value it classifies. yearMonthDuration and dayTimeDuration are not redeclared."@en ;
+    cov:clauseNumber "2.7.2" .
+
+# ---------------------------------------------------------------------------
+# Mappings
+# ---------------------------------------------------------------------------
+
+xdm:InfosetConstruction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "infoset construction"@en ;
+    skos:definition "A mapping from one information item to one node. The node is a different individual from the information item."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a relator and not an event. The per-kind property tables are the same mapping, not a second class per column."@en ;
+    cov:clauseNumber "3.2" .
+
+xdm:InfosetMapping a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "infoset mapping"@en ;
+    skos:definition "A mapping from a node to an information item, for a node kind that has an infoset image."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. Not a relator and not an event. The image is not the node."@en ;
+    cov:clauseNumber "4" .
+
+# ---------------------------------------------------------------------------
+# Publication, language, processor
+# ---------------------------------------------------------------------------
+
+xdm:XdmLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XDM language"@en ;
+    skos:definition "The rule-set of this data model."@en ;
+    rdfs:comment "Abstract individual, then AbstractIndividualType. The publication that states the rules is an object."@en ;
+    cov:clauseNumber "1" .
+
+xdm:XdmRecommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XDM recommendation"@en ;
+    skos:definition "The recommendation that states this data model."@en ;
+    rdfs:comment "Object, then SubKind. The parent kind is the normative publication."@en ;
+    cov:clauseNumber "1" .
+
+xdm:XdmProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "XDM processor"@en ;
+    skos:definition "An implementation that builds instances of this data model."@en ;
+    rdfs:comment "Object, then Kind, under functional complex. The implementation is not the mapping."@en ;
+    cov:clauseNumber "7" .
+
+# ---------------------------------------------------------------------------
+# Relations. Not relators.
+# ---------------------------------------------------------------------------
+
+xdm:hasMember a owl:ObjectProperty ;
+    rdfs:label "has member"@en ;
+    skos:definition "Relates a sequence to one item in order. The member is not a nested sequence."@en ;
+    rdfs:domain xdm:Sequence ;
+    rdfs:range xdm:Item ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "2.5" .
+
+xdm:precedes a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "precedes"@en ;
+    skos:definition "Document order between two nodes. The order is stable for one tree."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xdm:Node ;
+    rdfs:comment "Not a relator. Asymmetry is not an OWL 2 DL axiom, so it is not stated."@en ;
+    cov:clauseNumber "2.4" .
+
+xdm:sourceItem a owl:ObjectProperty ;
+    rdfs:label "source item"@en ;
+    skos:definition "The information item a construction reads."@en ;
+    rdfs:domain xdm:InfosetConstruction ;
+    rdfs:range infoset:InformationItem ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "3.2" .
+
+xdm:resultNode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "result node"@en ;
+    skos:definition "The node a construction builds. It is not the source item."@en ;
+    rdfs:domain xdm:InfosetConstruction ;
+    rdfs:range xdm:Node ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "3.2" .
+
+xdm:sourceNode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "source node"@en ;
+    skos:definition "The node an infoset mapping reads."@en ;
+    rdfs:domain xdm:InfosetMapping ;
+    rdfs:range xdm:Node ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "4" .
+
+xdm:resultItem a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "result item"@en ;
+    skos:definition "The information item an infoset mapping builds. It is not the source node."@en ;
+    rdfs:domain xdm:InfosetMapping ;
+    rdfs:range infoset:InformationItem ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "4" .
+
+xdm:attributes a owl:ObjectProperty ;
+    rdfs:label "attributes"@en ;
+    skos:definition "Relates an element node to one attribute node."@en ;
+    rdfs:domain xdm:ElementNode ;
+    rdfs:range xdm:AttributeNode ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.1" .
+
+xdm:baseUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "base URI"@en ;
+    skos:definition "The base URI of a node, when the node has one."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xsd:anyURI ;
+    rdfs:comment "A literal. Not a second URI class and not a quality."@en ;
+    cov:clauseNumber "5.2" .
+
+xdm:children a owl:ObjectProperty ;
+    rdfs:label "children"@en ;
+    skos:definition "Relates a document node or an element node to one child node."@en ;
+    rdfs:domain [
+        a owl:Class ;
+        owl:unionOf ( xdm:DocumentNode xdm:ElementNode )
+    ] ;
+    rdfs:range xdm:Node ;
+    rdfs:comment "Not a relator. The child is a node, not an information item."@en ;
+    cov:clauseNumber "5.3" .
+
+xdm:documentUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "document URI"@en ;
+    skos:definition "The URI a document node was retrieved from, when that URI is known."@en ;
+    rdfs:domain xdm:DocumentNode ;
+    rdfs:range xsd:anyURI ;
+    rdfs:comment "A literal. Not a second URI class."@en ;
+    cov:clauseNumber "5.4" .
+
+xdm:isId a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "is id"@en ;
+    skos:definition "True when the node is an identifier in the sense of the is-id accessor."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A literal. Not the xml:id attribute class."@en ;
+    cov:clauseNumber "5.5" .
+
+xdm:isIdrefs a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "is idrefs"@en ;
+    skos:definition "True when the node is a list of identifier references."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "5.6" .
+
+xdm:namespaceNodes a owl:ObjectProperty ;
+    rdfs:label "namespace nodes"@en ;
+    skos:definition "Relates an element node to one namespace node in scope."@en ;
+    rdfs:domain xdm:ElementNode ;
+    rdfs:range xdm:NamespaceNode ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.7" .
+
+xdm:nilled a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "nilled"@en ;
+    skos:definition "True when an element node is nilled."@en ;
+    rdfs:domain xdm:ElementNode ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "5.8" .
+
+xdm:nodeName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "node name"@en ;
+    skos:definition "The expanded name of a node, when the node kind has a name."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xdm:ExpandedQName ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "5.10" .
+
+xdm:parent a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "parent"@en ;
+    skos:definition "The one parent node, when the node has a parent."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xdm:Node ;
+    rdfs:comment "Not a relator. At most one parent."@en ;
+    cov:clauseNumber "5.11" .
+
+xdm:stringValue a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "string value"@en ;
+    skos:definition "The string value of a node."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal. Not a quality."@en ;
+    cov:clauseNumber "5.12" .
+
+xdm:typeName a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "type name"@en ;
+    skos:definition "The expanded name of the type annotation of a node."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xdm:ExpandedQName ;
+    rdfs:comment "Not a relator. The type name is not the datatype individual."@en ;
+    cov:clauseNumber "5.13" .
+
+xdm:typedValue a owl:ObjectProperty ;
+    rdfs:label "typed value"@en ;
+    skos:definition "One atomic value in the typed value of a node."@en ;
+    rdfs:domain xdm:Node ;
+    rdfs:range xsddt:AtomicValue ;
+    rdfs:comment "Not a relator. The value is the datatype owner's abstract individual."@en ;
+    cov:clauseNumber "5.14" .
+
+xdm:unparsedEntityPublicId a owl:DatatypeProperty ;
+    rdfs:label "unparsed entity public id"@en ;
+    skos:definition "A public identifier of an unparsed entity known to a document node."@en ;
+    rdfs:domain xdm:DocumentNode ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "5.15" .
+
+xdm:unparsedEntitySystemId a owl:DatatypeProperty ;
+    rdfs:label "unparsed entity system id"@en ;
+    skos:definition "A system identifier of an unparsed entity known to a document node."@en ;
+    rdfs:domain xdm:DocumentNode ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "5.16" .
+
+xdm:namespaceName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace name"@en ;
+    skos:definition "The namespace name of an expanded QName, compared as a character string."@en ;
+    rdfs:domain xdm:ExpandedQName ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal. Not required to be a valid URI or IRI. Not a second URI class."@en ;
+    cov:clauseNumber "2.6" .
+
+xdm:localName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "local name"@en ;
+    skos:definition "The local name of an expanded QName."@en ;
+    rdfs:domain xdm:ExpandedQName ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "2.6" .
+
+xdm:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "prefix"@en ;
+    skos:definition "The prefix of a namespace node. It is not part of an expanded name."@en ;
+    rdfs:domain xdm:NamespaceNode ;
+    rdfs:range xsd:string ;
+    rdfs:comment "A literal."@en ;
+    cov:clauseNumber "6.4" .
+
+xdm:entryKey a owl:ObjectProperty ;
+    rdfs:label "entry key"@en ;
+    skos:definition "An atomic key of a map."@en ;
+    rdfs:domain xdm:MapItem ;
+    rdfs:range xsddt:AtomicValue ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "2.8.2" .
+
+xdm:entryValue a owl:ObjectProperty ;
+    rdfs:label "entry value"@en ;
+    skos:definition "The value associated with a key of a map. The value may be a sequence."@en ;
+    rdfs:domain xdm:MapItem ;
+    rdfs:range xdm:Sequence ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "2.8.2" .
+
+xdm:arrayMember a owl:ObjectProperty ;
+    rdfs:label "array member"@en ;
+    skos:definition "One member of an array. The member may be a sequence and is not flattened by this property."@en ;
+    rdfs:domain xdm:ArrayItem ;
+    rdfs:range xdm:Sequence ;
+    rdfs:comment "Not a relator."@en ;
+    cov:clauseNumber "2.8.3" .

@@ -1,0 +1,160 @@
+FILE references/REC-xpath-datamodel-31-20170321.html
+SECTIONS
+xquery-and-xpath-data-model-3-1		  XQuery and XPath Data Model 3.1           
+w3c-recommendation-21-march-2017	xquery-and-xpath-data-model-3-1	  W3C Recommendation 21 March 2017          
+abstract	xquery-and-xpath-data-model-3-1	  Abstract          
+status-of-this-document	xquery-and-xpath-data-model-3-1	  Status of this Document          
+toc	xquery-and-xpath-data-model-3-1	  Table of Contents          
+1-introduction	xquery-and-xpath-data-model-3-1	  1 Introduction             
+2-concepts	xquery-and-xpath-data-model-3-1	  2 Concepts             
+2-1-terminology	2-concepts	  2.1 Terminology                
+dt-implementation-dependent	2-1-terminology	  2.1.1 Types adopted from XML Schema                   
+2-2-notation	2-concepts	  2.2 Notation                
+2-3-node-identity	2-concepts	  2.3 Node Identity                
+2-4-document-order	2-concepts	  2.4 Document Order                
+dt-stable	2-concepts	  2.5 Sequences                
+2-6-namespace-names	2-concepts	  2.6 Namespace Names                
+dt-namespace-uri	2-concepts	  2.7 Schema Information                
+2-7-1-representation-of-types	dt-namespace-uri	  2.7.1 Representation of Types                   
+2-7-2-predefined-types	dt-namespace-uri	  2.7.2 Predefined Types                   
+yearMonthDuration	dt-namespace-uri	  2.7.3 XML and XSD Versions                   
+dt-codepoint	dt-namespace-uri	  2.7.4 Type System                   
+2-7-5-atomic-values	dt-namespace-uri	  2.7.5 Atomic Values                   
+2-7-6-string-values	dt-namespace-uri	  2.7.6 String Values                   
+2-7-7-negative-zero	dt-namespace-uri	  2.7.7 Negative Zero                   
+2-8-other-items	2-concepts	  2.8 Other Items                
+2-8-1-functions	2-8-other-items	  2.8.1 Functions                   
+dt-function-arity	2-8-other-items	  2.8.2 Map Items                   
+dt-map-item	dt-function-arity	  2.8.2.1                           map-entries  Accessor                      
+2-8-3-array-items	2-8-other-items	  2.8.3 Array Items                   
+dt-array-item	2-8-3-array-items	  2.8.3.1                           array-size  Accessor                      
+2-8-3-2-array-get-accessor	2-8-3-array-items	  2.8.3.2                           array-get  Accessor                      
+3-data-model-construction	xquery-and-xpath-data-model-3-1	  3 Data Model Construction             
+3-1-direct-construction	3-data-model-construction	  3.1 Direct Construction                
+3-2-construction-from-an-infoset	3-data-model-construction	  3.2 Construction from an Infoset                
+3-3-construction-from-a-psvi	3-data-model-construction	  3.3 Construction from a PSVI                
+dt-incompletely-validated	3-3-construction-from-a-psvi	  3.3.1 Mapping PSVI Additions to Node Properties                   
+3-3-1-1-element-and-attribute-node-types	dt-incompletely-validated	  3.3.1.1 Element and Attribute Node Types                      
+3-3-1-2-typed-value-determination	dt-incompletely-validated	  3.3.1.2 Typed Value Determination                      
+3-3-1-3-relationship-between-typed-value-and-string-value	dt-incompletely-validated	  3.3.1.3 Relationship Between Typed-Value and String-Value                      
+3-3-1-4-pattern-facets	dt-incompletely-validated	  3.3.1.4 Pattern Facets                      
+3-3-2-dates-and-times	3-3-construction-from-a-psvi	  3.3.2 Dates and Times                   
+tuple-timezone	3-3-construction-from-a-psvi	  3.3.3 QNames and NOTATIONS                   
+4-infoset-mapping	xquery-and-xpath-data-model-3-1	  4 Infoset Mapping             
+5-accessors	xquery-and-xpath-data-model-3-1	  5 Accessors             
+5-1-attributes-accessor	5-accessors	  5.1                     attributes  Accessor                
+5-2-base-uri-accessor	5-accessors	  5.2                     base-uri  Accessor                
+5-3-children-accessor	5-accessors	  5.3                     children  Accessor                
+5-4-document-uri-accessor	5-accessors	  5.4                     document-uri  Accessor                
+5-5-is-id-accessor	5-accessors	  5.5                     is-id  Accessor                
+5-6-is-idrefs-accessor	5-accessors	  5.6                     is-idrefs  Accessor                
+5-7-namespace-nodes-accessor	5-accessors	  5.7                     namespace-nodes  Accessor                
+5-8-nilled-accessor	5-accessors	  5.8                     nilled  Accessor                
+5-9-node-kind-accessor	5-accessors	  5.9                     node-kind  Accessor                
+5-10-node-name-accessor	5-accessors	  5.10                     node-name  Accessor                
+5-11-parent-accessor	5-accessors	  5.11                     parent  Accessor                
+5-12-string-value-accessor	5-accessors	  5.12                     string-value  Accessor                
+5-13-type-name-accessor	5-accessors	  5.13                     type-name  Accessor                
+5-14-typed-value-accessor	5-accessors	  5.14                     typed-value  Accessor                
+5-15-unparsed-entity-public-id-accessor	5-accessors	  5.15                     unparsed-entity-public-id  Accessor                
+5-16-unparsed-entity-system-id-accessor	5-accessors	  5.16                     unparsed-entity-system-id  Accessor                
+6-nodes	xquery-and-xpath-data-model-3-1	  6 Nodes             
+constraints-general	6-nodes	  6.1 Document Nodes                
+6-1-1-overview	constraints-general	  6.1.1 Overview                   
+constraints-document	constraints-general	  6.1.2 Accessors                   
+6-1-3-construction-from-an-infoset	constraints-general	  6.1.3 Construction from an Infoset                   
+6-1-4-construction-from-a-psvi	constraints-general	  6.1.4 Construction from a PSVI                   
+6-1-5-infoset-mapping	constraints-general	  6.1.5 Infoset Mapping                   
+6-2-element-nodes	6-nodes	  6.2 Element Nodes                
+6-2-1-overview	6-2-element-nodes	  6.2.1 Overview                   
+6-2-2-accessors	6-2-element-nodes	  6.2.2 Accessors                   
+6-2-3-construction-from-an-infoset	6-2-element-nodes	  6.2.3 Construction from an Infoset                   
+6-2-4-construction-from-a-psvi	6-2-element-nodes	  6.2.4 Construction from a PSVI                   
+6-2-5-infoset-mapping	6-2-element-nodes	  6.2.5 Infoset Mapping                   
+6-3-attribute-nodes	6-nodes	  6.3 Attribute Nodes                
+6-3-1-overview	6-3-attribute-nodes	  6.3.1 Overview                   
+6-3-2-accessors	6-3-attribute-nodes	  6.3.2 Accessors                   
+6-3-3-construction-from-an-infoset	6-3-attribute-nodes	  6.3.3 Construction from an Infoset                   
+6-3-4-construction-from-a-psvi	6-3-attribute-nodes	  6.3.4 Construction from a PSVI                   
+6-3-5-infoset-mapping	6-3-attribute-nodes	  6.3.5 Infoset Mapping                   
+6-4-namespace-nodes	6-nodes	  6.4 Namespace Nodes                
+6-4-1-overview	6-4-namespace-nodes	  6.4.1 Overview                   
+6-4-2-accessors	6-4-namespace-nodes	  6.4.2 Accessors                   
+6-4-3-construction-from-an-infoset	6-4-namespace-nodes	  6.4.3 Construction from an Infoset                   
+6-4-4-construction-from-a-psvi	6-4-namespace-nodes	  6.4.4 Construction from a PSVI                   
+6-4-5-infoset-mapping	6-4-namespace-nodes	  6.4.5 Infoset Mapping                   
+6-5-processing-instruction-nodes	6-nodes	  6.5 Processing Instruction Nodes                
+6-5-1-overview	6-5-processing-instruction-nodes	  6.5.1 Overview                   
+6-5-2-accessors	6-5-processing-instruction-nodes	  6.5.2 Accessors                   
+6-5-3-construction-from-an-infoset	6-5-processing-instruction-nodes	  6.5.3 Construction from an Infoset                   
+6-5-4-construction-from-a-psvi	6-5-processing-instruction-nodes	  6.5.4 Construction from a PSVI                   
+6-5-5-infoset-mapping	6-5-processing-instruction-nodes	  6.5.5 Infoset Mapping                   
+6-6-comment-nodes	6-nodes	  6.6 Comment Nodes                
+6-6-1-overview	6-6-comment-nodes	  6.6.1 Overview                   
+6-6-2-accessors	6-6-comment-nodes	  6.6.2 Accessors                   
+6-6-3-construction-from-an-infoset	6-6-comment-nodes	  6.6.3 Construction from an Infoset                   
+6-6-4-construction-from-a-psvi	6-6-comment-nodes	  6.6.4 Construction from a PSVI                   
+6-6-5-infoset-mapping	6-6-comment-nodes	  6.6.5 Infoset Mapping                   
+6-7-text-nodes	6-nodes	  6.7 Text Nodes                
+6-7-1-overview	6-7-text-nodes	  6.7.1 Overview                   
+6-7-2-accessors	6-7-text-nodes	  6.7.2 Accessors                   
+6-7-3-construction-from-an-infoset	6-7-text-nodes	  6.7.3 Construction from an Infoset                   
+6-7-4-construction-from-a-psvi	6-7-text-nodes	  6.7.4 Construction from a PSVI                   
+6-7-5-infoset-mapping	6-7-text-nodes	  6.7.5 Infoset Mapping                   
+7-conformance	xquery-and-xpath-data-model-3-1	  7 Conformance             
+a-xml-information-set-conformance	xquery-and-xpath-data-model-3-1	  A XML Information Set Conformance             
+b-references	xquery-and-xpath-data-model-3-1	  B References             
+b-1-normative-references	b-references	  B.1 Normative References                
+charmod	b-references	  B.2 Other References                
+ISO8601	xquery-and-xpath-data-model-3-1	  C Schema for the Extended XS Namespace             
+d-glossary-non-normative	xquery-and-xpath-data-model-3-1	  D Glossary (Non-Normative)             
+e-example-non-normative	xquery-and-xpath-data-model-3-1	  E Example (Non-Normative)             
+ex-T6	xquery-and-xpath-data-model-3-1	  F Implementation-Defined and Implementation-Dependent Items (Non-Normative)             
+f-1-implementation-defined-items	ex-T6	  F.1 Implementation-Defined Items                
+f-2-implementation-dependent-items	ex-T6	  F.2 Implementation-Dependent Items                
+g-change-log-non-normative	xquery-and-xpath-data-model-3-1	  G Change Log (Non-Normative)             
+g-1-substantive-changes	g-change-log-non-normative	  G.1 Substantive changes                
+g-2-minor-changes	g-change-log-non-normative	  G.2 Minor changes                
+h-accessor-summary-non-normative	xquery-and-xpath-data-model-3-1	  H Accessor Summary (Non-Normative)             
+acc-summ-attributes	h-accessor-summary-non-normative	H.1   dm: attributes  Accessor                
+acc-summ-base-uri	h-accessor-summary-non-normative	H.2   dm: base-uri  Accessor                
+acc-summ-children	h-accessor-summary-non-normative	H.3   dm: children  Accessor                
+acc-summ-document-uri	h-accessor-summary-non-normative	H.4   dm: document-uri  Accessor                
+acc-summ-is-id	h-accessor-summary-non-normative	H.5   dm: is-id  Accessor                
+acc-summ-is-idrefs	h-accessor-summary-non-normative	H.6   dm: is-idrefs  Accessor                
+acc-summ-namespace-nodes	h-accessor-summary-non-normative	H.7   dm: namespace-nodes  Accessor                
+acc-summ-nilled	h-accessor-summary-non-normative	H.8   dm: nilled  Accessor                
+acc-summ-node-kind	h-accessor-summary-non-normative	H.9   dm: node-kind  Accessor                
+acc-summ-node-name	h-accessor-summary-non-normative	H.10   dm: node-name  Accessor                
+acc-summ-parent	h-accessor-summary-non-normative	H.11   dm: parent  Accessor                
+acc-summ-string-value	h-accessor-summary-non-normative	H.12   dm: string-value  Accessor                
+acc-summ-type-name	h-accessor-summary-non-normative	H.13   dm: type-name  Accessor                
+acc-summ-typed-value	h-accessor-summary-non-normative	H.14   dm: typed-value  Accessor                
+acc-summ-unparsed-entity-public-id	h-accessor-summary-non-normative	H.15   dm: unparsed-entity-public-id  Accessor                
+acc-summ-unparsed-entity-system-id	h-accessor-summary-non-normative	H.16   dm: unparsed-entity-system-id  Accessor                
+i-infoset-construction-summary-non-normative	xquery-and-xpath-data-model-3-1	  I Infoset Construction Summary (Non-Normative)             
+i-1-document-nodes-information-items	i-infoset-construction-summary-non-normative	  I.1 Document Nodes Information Items                
+i-2-element-nodes-information-items	i-infoset-construction-summary-non-normative	  I.2 Element Nodes Information Items                
+i-3-attribute-nodes-information-items	i-infoset-construction-summary-non-normative	  I.3 Attribute Nodes Information Items                
+i-4-namespace-nodes-information-items	i-infoset-construction-summary-non-normative	  I.4 Namespace Nodes Information Items                
+i-5-processing-instruction-nodes-information-items	i-infoset-construction-summary-non-normative	  I.5 Processing Instruction Nodes Information Items                
+i-6-comment-nodes-information-items	i-infoset-construction-summary-non-normative	  I.6 Comment Nodes Information Items                
+i-7-text-nodes-information-items	i-infoset-construction-summary-non-normative	  I.7 Text Nodes Information Items                
+j-psvi-construction-summary-non-normative	xquery-and-xpath-data-model-3-1	  J PSVI Construction Summary (Non-Normative)             
+j-1-document-nodes-information-items	j-psvi-construction-summary-non-normative	  J.1 Document Nodes Information Items                
+j-2-element-nodes-information-items	j-psvi-construction-summary-non-normative	  J.2 Element Nodes Information Items                
+j-3-attribute-nodes-information-items	j-psvi-construction-summary-non-normative	  J.3 Attribute Nodes Information Items                
+j-4-namespace-nodes-information-items	j-psvi-construction-summary-non-normative	  J.4 Namespace Nodes Information Items                
+j-5-processing-instruction-nodes-information-items	j-psvi-construction-summary-non-normative	  J.5 Processing Instruction Nodes Information Items                
+j-6-comment-nodes-information-items	j-psvi-construction-summary-non-normative	  J.6 Comment Nodes Information Items                
+j-7-text-nodes-information-items	j-psvi-construction-summary-non-normative	  J.7 Text Nodes Information Items                
+k-infoset-mapping-summary-non-normative	xquery-and-xpath-data-model-3-1	  K Infoset Mapping Summary (Non-Normative)             
+k-1-document-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.1 Document Nodes Information Items                
+k-2-element-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.2 Element Nodes Information Items                
+k-3-attribute-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.3 Attribute Nodes Information Items                
+k-4-namespace-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.4 Namespace Nodes Information Items                
+k-5-processing-instruction-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.5 Processing Instruction Nodes Information Items                
+k-6-comment-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.6 Comment Nodes Information Items                
+k-7-text-nodes-information-items	k-infoset-mapping-summary-non-normative	  K.7 Text Nodes Information Items                
+PRODUCTIONS
+PROVISIONS

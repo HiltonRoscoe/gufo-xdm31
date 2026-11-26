@@ -1,0 +1,10 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# No domain individual. Examples are in ontology/data-model-abox.ttl.
+# This module does not import the spine IRI. That IRI is the shared owner.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#foundational-abox> a owl:Ontology ;
+    dc:title "gUFO XDM 3.1 spine examples"@en ;
+    rdfs:comment "Empty. The spine declares no domain class and no example individual."@en .
