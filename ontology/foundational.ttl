@@ -1,0 +1,57 @@
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/xdm# , prefix xdm.
+# Confirmed on the board before any class. No other namespace is introduced.
+#
+# Imports, before the ontology axiom.
+# gUFO and markup. markup:alignsWith stays declared in markup.
+# Information items: cited and modeled edition
+# "XML Information Set (Second Edition), 4 February 2004".
+# The dated this-version address is that edition. The undated latest-version
+# address is not copied into either string. The import is the information-items
+# module, which declares the items. This spine does not redeclare them.
+# A node is not a subclass of an information item. Construction is a mapping
+# in the data-model module.
+# Datatype values: the value decision at
+# 2d5a1163de507439da746c42cb012625c5a865ce, module
+# https://hiltonroscoe.com/ns/gufo/xsddt#values .
+# A datatype is a gufo:Type. An atomic value is the abstract individual
+# xsddt:AtomicValue. This spine does not redeclare it and does not declare
+# a second atomic-value class. The import is the values module, not a second
+# copy of the datatype classes.
+# xml:id Version 1.0, 9 September 2005, matches the modeled edition and is
+# not imported: an attribute node is not the intrinsic mode of that ontology.
+# XML 1.0 (Fifth Edition), 26 November 2008, matches and is not imported:
+# a node is not an element. Namespaces 1.0 and 1.1 are both cited, so neither
+# namespace ontology is imported. XPath 1.0 is not imported. XPath 3.1,
+# Functions and Operators 3.1, and Serialization 3.1 are not imported.
+# The static context and the dynamic context are not classes in this ontology.
+# No placeholder document class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO XQuery and XPath Data Model 3.1 spine"@en ;
+    rdfs:comment """
+        Spine of XQuery and XPath Data Model 3.1, W3C Recommendation 21 March 2017.
+        gUFO, markup, the information-item module, and the datatype value module are imported.
+        No domain class is declared in this file. Classes are in ontology/data-model.ttl.
+        This file does not import XML, Namespaces, xml:id, XPath 1.0, XPath 3.1,
+        the function library, or serialization.
+        xdm:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+xdm:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
