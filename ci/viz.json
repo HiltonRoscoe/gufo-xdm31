@@ -1,0 +1,8 @@
+{
+  "title": "gufo-xdm31",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl",
+    "data-model": "data-model.ttl"
+  }
+}
