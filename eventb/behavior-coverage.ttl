@@ -533,7 +533,7 @@ xdm:EventB-map-entries a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.8.2" ;
     ebcov:status "recorded" ;
     ebcov:subject xdm:MapItem ;
-    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Undetermined; claim: unresolved. The order of the members in the array returned for the entries of a map is implementation-dependent. The edition does not choose an order. The map itself stays xdm:EventB-map."@en ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Undetermined; claim: unresolved. The order of the members in the array returned for the entries of a map is implementation-dependent. The edition does not choose an order. The map itself stays xdm:EventB-map-item."@en ;
     rdfs:label "map entry order"@en .
 
 xdm:EventB-first-unparsed a ebcov:EventBCoverage ;
@@ -663,7 +663,7 @@ xdm:EventB-function-item a ebcov:EventBCoverage ;
     ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#FunctionItem; class: Classification; claim: subclass item. A function item is an item that can be called. The callable body is not part of the class. The relationship is state-independent. The call is xdm:EventB-function-call."@en ;
     rdfs:label "function item"@en .
 
-xdm:EventB-map a ebcov:EventBCoverage ;
+xdm:EventB-map-item a ebcov:EventBCoverage ;
     ebcov:clauseNumber "2.8.2" ;
     ebcov:status "left-in-owl" ;
     ebcov:subject xdm:MapItem ;
