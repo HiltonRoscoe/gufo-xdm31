@@ -1,0 +1,31 @@
+machine TextDiscard /* An empty text node that has a parent is discarded when that parent is constructed. Emptiness and parentage are the enabling booleans. They are not the whitespace test. */
+
+sees XdmTextDiscard
+
+variables
+  phase /* present, then discarded. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ present
+  end
+
+  event discard
+  any node processor empty parented
+  where
+  @grd_phase phase=present
+  @grd_node node∈Node
+  @grd_processor processor∈Processor
+  @grd_empty empty∈BOOL
+  @grd_empty_true empty=TRUE
+  @grd_parented parented∈BOOL
+  @grd_parented_true parented=TRUE
+  then
+  @act_phase phase ≔ discarded
+  end
+
+end

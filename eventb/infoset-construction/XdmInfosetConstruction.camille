@@ -1,0 +1,16 @@
+context XdmInfosetConstruction /* Carriers of infoset construction. Phase names are machine state, not a gUFO class. Item kinds stay with the information set. */
+
+sets
+  InformationItem /* An information item. Not a node. */
+  Node /* A node. Not an information item. */
+  Processor /* The data-model processor. Distinct from the construction. */
+  Phase
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed}) /* pending before a node is built, constructed after it. */
+
+end
