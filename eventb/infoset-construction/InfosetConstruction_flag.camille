@@ -1,0 +1,36 @@
+machine InfosetConstruction_flag /* Superposition. phase is retained. constructedFlag is the machine view of a built node. The gluing invariant is phase = constructed exactly when constructedFlag is TRUE. */
+
+refines InfosetConstruction
+
+sees XdmInfosetConstruction
+
+variables
+  phase /* Retained from InfosetConstruction. */
+  constructedFlag /* A node has been built. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag constructedFlag∈BOOL
+  @glue phase=constructed⇔constructedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag constructedFlag ≔ FALSE
+  end
+
+  event construct /* Same guards as the abstract event. Sets the flag as the phase becomes constructed. */
+  refines construct
+  any item node processor
+  where
+  @grd_phase phase=pending
+  @grd_item item∈InformationItem
+  @grd_node node∈Node
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase ≔ constructed
+  @act_flag constructedFlag ≔ TRUE
+  end
+
+end

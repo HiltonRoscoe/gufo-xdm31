@@ -1,0 +1,15 @@
+context XdmTextDiscard /* Carriers of discarding an empty parented text node. Phase names are machine state, not a gUFO class. A text node stays a node. */
+
+sets
+  Node /* The node that may be discarded. Not a second node kind. */
+  Processor /* The data-model processor. Distinct from the construction. */
+  Phase
+
+constants
+  present
+  discarded
+
+axioms
+  @phases partition(Phase,{present},{discarded}) /* present before the parent is built, discarded after the empty node is dropped. */
+
+end

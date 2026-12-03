@@ -4,10 +4,18 @@ on:
     tags: ['v*']
 
 permissions:
-  contents: read
+  # rodin-save calls the reusable job, which requests contents: write.
+  contents: write
 
 jobs:
   release:
     uses: HiltonRoscoe/gufo-ci/.github/workflows/release.yml@v1
+    secrets:
+      gufo-token: ${{ secrets.GUFO_TOKEN }}
+  rodin-save:
+    needs: release
+    uses: HiltonRoscoe/gufo-ci/.github/workflows/eventb.yml@e64cf4a7ad3b50714a156a2d5d8e41d7bf85b6b1
+    with:
+      attach: true
     secrets:
       gufo-token: ${{ secrets.GUFO_TOKEN }}

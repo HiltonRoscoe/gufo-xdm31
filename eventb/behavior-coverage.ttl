@@ -1,0 +1,847 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+
+# Sentences of XDM 3.1 considered for Rodin.
+# Not part of the reasoned ontology. ontology/data-model.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports the
+# data-model module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+# Closure document for terms declared here: https://hiltonroscoe.com/ns/gufo/xdm#data-model.
+# That document imports gUFO, markup, the information-item module, and the datatype value module.
+
+<https://hiltonroscoe.com/ns/gufo/xdm#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XDM 3.1 Event-B coverage"@en ;
+    rdfs:comment "Sentences of XDM 3.1 considered for Rodin. Developments are the directories under eventb/. The closure document for a term declared in this repository is https://hiltonroscoe.com/ns/gufo/xdm#data-model, except where a row says the document could not be chosen."@en .
+
+# --- infoset construction ----------------------------------------------------
+
+xdm:EventB-construction-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:InformationItem ;
+    ebcov:rodinComponent "XdmInfosetConstruction.buc" ;
+    ebcov:rodinElement "InformationItem" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Classification; claim: carrier set. The set is the information item construction reads. It is not a node. The eleven item kinds stay in the information set and are not copied."@en ;
+    rdfs:label "construction item carrier"@en .
+
+xdm:EventB-construction-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "XdmInfosetConstruction.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: carrier set. The set is the node construction builds. It is not an information item and not one of the seven kinds split into its own carrier."@en ;
+    rdfs:label "construction node carrier"@en .
+
+xdm:EventB-construction-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:XdmProcessor ;
+    ebcov:rodinComponent "XdmInfosetConstruction.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmProcessor; class: Classification; claim: carrier set. The processor builds the instance and stays distinct from the construction."@en ;
+    rdfs:label "construction processor carrier"@en .
+
+xdm:EventB-construction-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XdmInfosetConstruction.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending constructed. Axiom phases partitions Phase into pending and constructed. The constants are machine state, not a gUFO class and not a node kind."@en ;
+    rdfs:label "construction phase"@en .
+
+xdm:EventB-construct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:clauseNumber "6.1.4" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:clauseNumber "6.3.3" ;
+    ebcov:clauseNumber "6.4.3" ;
+    ebcov:clauseNumber "6.4.4" ;
+    ebcov:clauseNumber "6.5.3" ;
+    ebcov:clauseNumber "6.5.4" ;
+    ebcov:clauseNumber "6.6.3" ;
+    ebcov:clauseNumber "6.6.4" ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:clauseNumber "A" ;
+    ebcov:clauseNumber "I" ;
+    ebcov:status "machine" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "InfosetConstruction.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈InformationItem" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ constructed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: pending, after constructed. A node is built for an information item, and for each document, element, attribute, namespace, processing-instruction, comment, and maximal character sequence. Document, namespace, processing-instruction, and comment construction from a PSVI is that same step. The node and the item stay distinct individuals. xdm:resultNode stays the functional link. This phase is not the children sequence in xdm:EventB-children-sequence, not the unexpanded-entity prohibition in xdm:EventB-unexpanded, and not the character-run test in xdm:EventB-character-run."@en ;
+    rdfs:label "infoset construction"@en .
+
+xdm:EventB-construct-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "InfosetConstruction_flag.bum" ;
+    ebcov:rodinElement "construct" ;
+    ebcov:refines "construct" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "item∈InformationItem" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ constructed" ;
+    ebcov:action "constructedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: pending, after constructed. The concrete event sets the flag as the phase becomes constructed."@en ;
+    rdfs:label "construction refinement"@en .
+
+xdm:EventB-construction-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InfosetConstruction_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals constructed exactly when the flag is true. The flag is machine state, not a second node class."@en ;
+    rdfs:label "construction gluing invariant"@en .
+
+xdm:EventB-construction-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InfosetConstruction_flag.bum" ;
+    ebcov:rodinElement "constructedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a built node. The variable is not a gUFO class."@en ;
+    rdfs:label "construction flag"@en .
+
+xdm:EventB-children-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: child items, after the children sequence. The children of a document or element are the nodes built from the child information items. EventBText rejects the action: not Event-B text at '∪' in children ≔ constructed ∪ {node}. The sentence is recorded. It is not replaced by a flag, and it is not an action of xdm:EventB-construct. xdm:children stays the link."@en ;
+    rdfs:label "children sequence"@en .
+
+xdm:EventB-unexpanded a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:UnexpandedEntityReferenceInformationItem ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/infoset#UnexpandedEntityReferenceInformationItem; class: Transition; claim: no unexpanded entity reference, after construction is defined. Construction is defined only when general and external parsed entities are expanded and the infoset has no unexpanded entity reference. EventBText rejects the guard: not Event-B text at '¬' in ¬(unexpanded(item)). The sentence is recorded. It is not replaced by a boolean and it is not a guard on xdm:EventB-construct. Expansion itself stays the XML machines, and https://hiltonroscoe.com/ns/gufo/xml# is not imported."@en ;
+    rdfs:label "unexpanded entity prohibition"@en .
+
+xdm:EventB-character-run a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:TextNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#TextNode; class: Transition; claim: one maximal adjacent character run, after one text node. One text node is built for each maximal sequence of adjacent character information items with the same parent. EventBText rejects the guard: not Event-B text at '∀' in ∀c·c∈run⇒adjacent(c). The sentence is recorded. It is not a refinement of xdm:EventB-construct and not a weakened guard. The resulting node is still the node of that event."@en ;
+    rdfs:label "maximal character run"@en .
+
+xdm:EventB-adjacent-text a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "6.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:TextNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#TextNode; class: Transition; claim: adjacent text nodes, after one combined node. When a document or element is constructed, text nodes that would be adjacent are combined into one. EventBText rejects the action: not Event-B text at '⌢' in content ≔ left ⌢ right. The sentence is recorded. It is not replaced by a flag and it is not an action of xdm:EventB-construct. An empty result of that combination is xdm:EventB-discard."@en ;
+    rdfs:label "adjacent text"@en .
+
+xdm:EventB-whitespace-content a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:TextNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#TextNode; class: Transition; claim: whitespace with element-content whitespace, after the empty string. When every character is whitespace and each character information item says so, the text content is the zero-length string. EventBText rejects the guard: not Event-B text at '∀' in ∀ch·ch∈content⇒white(ch). The sentence is recorded. It is not replaced by the emptiness boolean of xdm:EventB-discard. Character Model normalization is not this rewrite, and https://hiltonroscoe.com/ns/gufo/charmod# is not imported."@en ;
+    rdfs:label "whitespace content"@en .
+
+# --- discard of an empty parented text node --------------------------------
+
+xdm:EventB-discard-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "XdmTextDiscard.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: carrier set. The discarded individual is a node. Text is not split into a second carrier beside Node."@en ;
+    rdfs:label "discard node carrier"@en .
+
+xdm:EventB-discard-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:XdmProcessor ;
+    ebcov:rodinComponent "XdmTextDiscard.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmProcessor; class: Classification; claim: carrier set. The processor builds the parent and stays distinct from the construction."@en ;
+    rdfs:label "discard processor carrier"@en .
+
+xdm:EventB-discard-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XdmTextDiscard.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition present discarded. Axiom phases partitions Phase into present and discarded. The constants are machine state, not a text-node class."@en ;
+    rdfs:label "discard phase"@en .
+
+xdm:EventB-discard a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextDiscard.bum" ;
+    ebcov:rodinElement "discard" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:guard "parented∈BOOL" ;
+    ebcov:guard "parented=TRUE" ;
+    ebcov:action "phase ≔ discarded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: empty and parented, after discarded. An empty text node is discarded when its parent is constructed. The booleans are that enabling condition. They are not the whitespace test in xdm:EventB-whitespace-content. The after-state is not constructed, so this event does not refine xdm:EventB-construct."@en ;
+    rdfs:label "discard empty text"@en .
+
+xdm:EventB-discard-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "TextDiscard_flag.bum" ;
+    ebcov:rodinElement "discard" ;
+    ebcov:refines "discard" ;
+    ebcov:guard "phase=present" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:guard "empty∈BOOL" ;
+    ebcov:guard "empty=TRUE" ;
+    ebcov:guard "parented∈BOOL" ;
+    ebcov:guard "parented=TRUE" ;
+    ebcov:action "phase ≔ discarded" ;
+    ebcov:action "discardedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Transition; claim: empty and parented, after discarded. The concrete event sets the flag as the phase becomes discarded."@en ;
+    rdfs:label "discard refinement"@en .
+
+xdm:EventB-discard-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TextDiscard_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals discarded exactly when the flag is true. The flag is machine state, not a second text class."@en ;
+    rdfs:label "discard gluing invariant"@en .
+
+xdm:EventB-discard-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TextDiscard_flag.bum" ;
+    ebcov:rodinElement "discardedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a dropped node. The variable is not a gUFO class."@en ;
+    rdfs:label "discard flag"@en .
+
+# --- infoset mapping ---------------------------------------------------------
+
+xdm:EventB-mapping-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rodinComponent "XdmInfosetMapping.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: carrier set. The set is the node the mapping reads. It is not the information item."@en ;
+    rdfs:label "mapping node carrier"@en .
+
+xdm:EventB-mapping-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:InformationItem ;
+    ebcov:rodinComponent "XdmInfosetMapping.buc" ;
+    ebcov:rodinElement "InformationItem" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Classification; claim: carrier set. The set is the information item the mapping builds. It is not the node. Infoset has no Event-B model and this set does not restate one."@en ;
+    rdfs:label "mapping item carrier"@en .
+
+xdm:EventB-mapping-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:subject xdm:XdmProcessor ;
+    ebcov:rodinComponent "XdmInfosetMapping.buc" ;
+    ebcov:rodinElement "Processor" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmProcessor; class: Classification; claim: carrier set. The processor performs the mapping and stays distinct from it."@en ;
+    rdfs:label "mapping processor carrier"@en .
+
+xdm:EventB-mapping-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XdmInfosetMapping.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending mapped. Axiom phases partitions Phase into pending and mapped. The constants are machine state, not an information item."@en ;
+    rdfs:label "mapping phase"@en .
+
+xdm:EventB-map a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:clauseNumber "6.2.5" ;
+    ebcov:clauseNumber "6.3.5" ;
+    ebcov:clauseNumber "6.4.5" ;
+    ebcov:clauseNumber "6.5.5" ;
+    ebcov:clauseNumber "6.6.5" ;
+    ebcov:clauseNumber "6.7.5" ;
+    ebcov:clauseNumber "K" ;
+    ebcov:status "machine" ;
+    ebcov:subject infoset:InformationItem ;
+    ebcov:rodinComponent "InfosetMapping.bum" ;
+    ebcov:rodinElement "map" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "item∈InformationItem" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ mapped" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetMapping; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Transition; claim: pending, after mapped. Each node kind that has an infoset image maps to an information item, and the mapping does not produce a PSVI. The node and the item stay distinct. xdm:resultItem stays the functional link. This phase is not the document failure in xdm:EventB-mapping-failure and not the per-character image in xdm:EventB-character-items."@en ;
+    rdfs:label "infoset mapping"@en .
+
+xdm:EventB-map-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:subject infoset:InformationItem ;
+    ebcov:rodinComponent "InfosetMapping_flag.bum" ;
+    ebcov:rodinElement "map" ;
+    ebcov:refines "map" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "item∈InformationItem" ;
+    ebcov:guard "processor∈Processor" ;
+    ebcov:action "phase ≔ mapped" ;
+    ebcov:action "mappedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetMapping; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Transition; claim: pending, after mapped. The concrete event sets the flag as the phase becomes mapped."@en ;
+    rdfs:label "mapping refinement"@en .
+
+xdm:EventB-mapping-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InfosetMapping_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals mapped exactly when the flag is true. The flag is machine state, not a second information item."@en ;
+    rdfs:label "mapping gluing invariant"@en .
+
+xdm:EventB-mapping-flagvar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "InfosetMapping_flag.bum" ;
+    ebcov:rodinElement "mappedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a built information item. The variable is not a gUFO class."@en ;
+    rdfs:label "mapping flag"@en .
+
+xdm:EventB-mapping-failure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetMapping; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Transition; claim: non-whitespace text or several element children, after no value. A document node maps to no information item when it has a text child that is not entirely whitespace or more than one element child. EventBText rejects the guard: not Event-B text at '¬' in ¬(nonSpaceText(document)∨manyElements(document)). The sentence is recorded. It is not replaced by a flag and it is not a guard on xdm:EventB-map."@en ;
+    rdfs:label "document mapping failure"@en .
+
+xdm:EventB-mapped-children a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:clauseNumber "6.2.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:InformationItem ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetMapping; carrier: https://hiltonroscoe.com/ns/gufo/infoset#InformationItem; class: Transition; claim: each child or attribute or unparsed entity, after the collection includes its image. The children of a mapped document or element, its attributes, and its unparsed entities are the information items obtained by mapping each source. EventBText rejects the action: not Event-B text at '∪' in items ≔ items ∪ {child}. The sentence is recorded. It is not replaced by a flag and it is not an action of xdm:EventB-map. Characters of a text node are xdm:EventB-character-items."@en ;
+    rdfs:label "mapped children"@en .
+
+xdm:EventB-character-items a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject infoset:CharacterInformationItem ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetMapping; carrier: https://hiltonroscoe.com/ns/gufo/infoset#CharacterInformationItem; class: Transition; claim: text node, after one character item per character. Each character of the string value becomes a character information item. EventBText rejects the action: not Event-B text at '∪' in items ≔ items ∪ {character}. The sentence is recorded. It is not replaced by a flag and it is not an action of xdm:EventB-map."@en ;
+    rdfs:label "character information items"@en .
+
+# --- recorded, not machined --------------------------------------------------
+
+xdm:EventB-atomic-value-document a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The leaf is addressed by the atomic-value class, which is declared only in the datatype value module. Two documents in this repository reach that module and neither imports the other: https://hiltonroscoe.com/ns/gufo/xdm# and https://hiltonroscoe.com/ns/gufo/xdm#data-model. No carrier is chosen. Constructor functions are not used to break that tie, and https://hiltonroscoe.com/ns/gufo/xpath-functions# is not imported."@en ;
+    rdfs:label "atomic value closure"@en .
+
+xdm:EventB-versions a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.3" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:XdmProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmProcessor; class: Undetermined; claim: unresolved. Support for the latest XML and XSD definitions is recommended and not required, and a conflict between them is implementation-dependent. The edition does not choose one definition. https://hiltonroscoe.com/ns/gufo/xml# and https://hiltonroscoe.com/ns/gufo/xml11# are not imported."@en ;
+    rdfs:label "XML and XSD versions"@en .
+
+xdm:EventB-negative-zero a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Negative zero is an IEEE 754 float or double value. This edition does not choose a representation, no IEEE ontology is in the closure, and the value module does not declare a second float datatype. The datatype assessment upstream is not restated."@en ;
+    rdfs:label "negative zero"@en .
+
+xdm:EventB-builtins a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:clauseNumber "2.7.2" ;
+    ebcov:clauseNumber "2.7.4" ;
+    ebcov:clauseNumber "2.7.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#builtins. The primitive types, the list types, xs:numeric, xs:float, xs:double, xs:dayTimeDuration, and xs:yearMonthDuration are declared in the builtins module. This closure imports the value module and does not import builtins. xs:untyped and xs:untypedAtomic stay the types added in this repository. Datatype assessment is the conformance module, which is also not imported, and that machine is not restated."@en ;
+    rdfs:label "built-in datatypes"@en .
+
+xdm:EventB-direct a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Undetermined; claim: unresolved. Direct construction, including construction from a source other than an infoset or a PSVI, is implementation-defined. The edition requires only that the result satisfy the constraints. It does not choose a method."@en ;
+    rdfs:label "direct construction"@en .
+
+xdm:EventB-psvi a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in this repository declares clause 3.3, so there is no closure document. The documents under ontology/ are https://hiltonroscoe.com/ns/gufo/xdm# and https://hiltonroscoe.com/ns/gufo/xdm#data-model. Construction from a PSVI, the choice between the structures editions of 28 October 2004 and 5 April 2012, and any convenient date-time storage are not given a single outcome here."@en ;
+    rdfs:label "PSVI construction clause"@en .
+
+xdm:EventB-psvi-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2.4" ;
+    ebcov:clauseNumber "6.3.4" ;
+    ebcov:clauseNumber "6.7.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Element and attribute type assignment, nilled, typed value, schema-normalized content, and the mixed-content default follow schema assessment. The schema component is not in this closure. The sentence is not a refinement of xdm:EventB-construct. Where the edition also leaves the position of a defaulted text node implementation-dependent, that choice is xdm:EventB-psvi-undetermined."@en ;
+    rdfs:label "PSVI type assignment"@en .
+
+xdm:EventB-psvi-undetermined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:clauseNumber "6.1.5" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:clauseNumber "6.2.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Undetermined; claim: unresolved. The edition chooses no single outcome for these passages. The internal structure of unparsed entities is implementation-defined. The declaration base URI of a mapped unparsed entity is implementation-defined. Implementations may ignore a namespace that is not known to be used. The position of a defaulted text node among comments and processing instructions is implementation-dependent, and a mixed-content default may be represented by a text node or not."@en ;
+    rdfs:label "construction choices left open"@en .
+
+xdm:EventB-xmlid-processing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3.3" ;
+    ebcov:clauseNumber "6.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:AttributeNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#AttributeNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xmlid#. When an attribute is named xml:id and its type is not ID, xml:id processing assures normalization and type assignment. Those events are already on gufo-xmlid main and this closure does not import them. They are not restated. Whether an error during that processing raises a dynamic error is xdm:EventB-xmlid-error."@en ;
+    rdfs:label "xml:id processing"@en .
+
+xdm:EventB-xmlid-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.3.3" ;
+    ebcov:clauseNumber "6.3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:AttributeNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#AttributeNode; class: Undetermined; claim: unresolved. An implementation may raise a dynamic error when xml:id processing fails. The edition does not require that error, so it names no single outcome."@en ;
+    rdfs:label "optional xml:id error"@en .
+
+xdm:EventB-doc-roundtrip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. When the document URI is present, calling the document function on it returns that same document node. The function is not in this closure. The URI literal stays xdm:documentUri."@en ;
+    rdfs:label "document URI round trip"@en .
+
+xdm:EventB-base-retrieval a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:clauseNumber "6.1.3" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/uri# https://hiltonroscoe.com/ns/gufo/xmlbase#. Making a base URI absolute, escaping characters that are not allowed in a retrieval URI, and the XML Base computation are not in this closure. The accessor value stays the literal xdm:baseUri. An absent base URI is not an error by itself."@en ;
+    rdfs:label "base URI retrieval"@en .
+
+xdm:EventB-namespace-check a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:ExpandedQName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ExpandedQName; class: Undetermined; claim: unresolved. A processor may reject a namespace name that is not a URI or an IRI, and it is not required to check. The edition does not choose. https://hiltonroscoe.com/ns/gufo/xmlns# and https://hiltonroscoe.com/ns/gufo/iri# are not imported. A relative namespace name is deprecated and meaningless and is not an error; that classification is xdm:EventB-namespace-name."@en ;
+    rdfs:label "optional namespace check"@en .
+
+xdm:EventB-order-undetermined a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:clauseNumber "H.1" ;
+    ebcov:clauseNumber "H.7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Undetermined; claim: unresolved. The relative order of namespace nodes, of attribute nodes, and of nodes in distinct trees is stable and implementation-dependent. The edition does not choose an order. Stability of an order that is already fixed is xdm:EventB-document-order."@en ;
+    rdfs:label "implementation-dependent order"@en .
+
+xdm:EventB-namespace-axis a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:NamespaceNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#NamespaceNode; class: Undetermined; claim: unresolved. Namespace bindings may be exposed as nodes or by another implementation-dependent representation. XPath 3.1 is not required to expose the namespace axis. The edition does not choose. The functions that replace the axis are xdm:EventB-function-call."@en ;
+    rdfs:label "namespace representation"@en .
+
+xdm:EventB-absent-typed-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Undetermined; claim: unresolved. Attempting to access an absent typed value is an error, and the behavior is implementation-defined. The host language chooses the result. This closure does not import https://hiltonroscoe.com/ns/gufo/xpath31#."@en ;
+    rdfs:label "absent typed value"@en .
+
+xdm:EventB-anonymous-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:ExpandedQName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ExpandedQName; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath31# https://hiltonroscoe.com/ns/gufo/xquery#. The scope in which anonymous type names are distinct is the host processing context. That context is not a class here."@en ;
+    rdfs:label "anonymous type scope"@en .
+
+xdm:EventB-char-production a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. A character is an instance of the Char production of the cited XML edition. That production is not in this closure. The string value of a node stays the literal xdm:stringValue."@en ;
+    rdfs:label "XML character production"@en .
+
+xdm:EventB-function-call a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.1" ;
+    ebcov:clauseNumber "5" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:FunctionItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#FunctionItem; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. A function item can be called, and the functions an application calls are defined in the function library. The callable body is not an axiom of this data model. The call is not restated."@en ;
+    rdfs:label "function call"@en .
+
+xdm:EventB-schema-components a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in this repository declares clause 2.7, so there is no closure document. The documents under ontology/ are https://hiltonroscoe.com/ns/gufo/xdm# and https://hiltonroscoe.com/ns/gufo/xdm#data-model. The schema component model is cited from XML Schema, and this edition does not say how a processor keeps the static and dynamic components consistent or what happens when they are not. https://hiltonroscoe.com/ns/gufo/xsdstr# is not imported."@en ;
+    rdfs:label "schema component model"@en .
+
+xdm:EventB-string-cast a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.6" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xpath-functions#. A string is constructed from an atomic value by the casting rules of the function library. That library is not imported. The string-value link stays xdm:EventB-string-value. An atomic value has no chosen document: xdm:EventB-atomic-value-document."@en ;
+    rdfs:label "constructor and cast"@en .
+
+xdm:EventB-charmod a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.7.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:TextNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#TextNode; class: Undetermined; claim: unresolved. Text content is not necessarily normalized as in the Character Model. The edition assigns that to the producer and does not choose a normalized or an unnormalized result. https://hiltonroscoe.com/ns/gufo/charmod# is not imported."@en ;
+    rdfs:label "character normalization"@en .
+
+xdm:EventB-map-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:MapItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Undetermined; claim: unresolved. This edition does not say whether a map has an identity other than its entries. No operation defined here depends on one. A later specification may decide. That specification is not imported."@en ;
+    rdfs:label "map identity"@en .
+
+xdm:EventB-map-entries a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:MapItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Undetermined; claim: unresolved. The order of the members in the array returned for the entries of a map is implementation-dependent. The edition does not choose an order. The map itself stays xdm:EventB-map-item."@en ;
+    rdfs:label "map entry order"@en .
+
+xdm:EventB-first-unparsed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xml#. XML keeps the first unparsed-entity declaration for a name. That processor rule is not in this closure. At most one unparsed entity per name in this model is xdm:EventB-unparsed-cardinality."@en ;
+    rdfs:label "first unparsed entity declaration"@en .
+
+xdm:EventB-psvi-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xdm:InfosetConstruction ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; carrier: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsdstr#. Appendix A requires PSVI properties when construction starts from a PSVI. Those properties are schema assessment. They are not in this closure."@en ;
+    rdfs:label "required PSVI properties"@en .
+
+xdm:EventB-no-closure a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "B" ;
+    ebcov:clauseNumber "C" ;
+    ebcov:clauseNumber "D" ;
+    ebcov:clauseNumber "E" ;
+    ebcov:clauseNumber "F" ;
+    ebcov:clauseNumber "G" ;
+    ebcov:clauseNumber "J" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in this repository declares these clauses, so they have no closure document. Terminology, notation, the references, the schema document for the extended namespace, the glossary, and the other non-normative appendices add no separate outcome. A definition they repeat is the sentence of the later clause that states it. The accessor summary is the accessor rows. The construction and mapping summaries are xdm:EventB-construct and xdm:EventB-map."@en ;
+    rdfs:label "clauses with no closure document"@en .
+
+# --- left in OWL ------------------------------------------------------------
+
+xdm:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:XdmLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The data model is the rule-set of the input and of the values of XPath, XQuery, and XSLT. A host that sets conformance criteria must not relax these constraints. The relationship is state-independent. Markup has no Event-B model. The hosts are citations and are not carriers."@en ;
+    rdfs:label "XDM language"@en .
+
+xdm:EventB-recommendation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:XdmRecommendation ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmRecommendation; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Recommendation. The publication that states the rules is an object. The relationship is state-independent."@en ;
+    rdfs:label "XDM recommendation"@en .
+
+xdm:EventB-processor a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:XdmProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#XdmProcessor; class: Classification; claim: subclass http://purl.org/nemo/gufo#FunctionalComplex. An implementation that builds instances is a functional complex. It is not the construction and not the mapping. The relationship is state-independent."@en ;
+    rdfs:label "XDM processor"@en .
+
+xdm:EventB-node-identity a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.3" ;
+    ebcov:clauseNumber "5.9" ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "H.9" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: disjoint identity. Each node has an identity distinct from its name and its string value. Two atomic values with the same properties are the same value. The node-kind accessor names one of the seven kinds. The relationship is state-independent. A unique ID is xdm:EventB-is-id, not this identity."@en ;
+    rdfs:label "node identity"@en .
+
+xdm:EventB-document-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Shape; claim: order document element attribute namespace child sibling. Within one tree the root is first, a node is before its descendants, namespace nodes follow their element, attribute nodes follow those, and siblings follow the children property. The nodes are present together. The shape is not a phase. xdm:precedes stays the link. Orders the edition does not fix are xdm:EventB-order-undetermined."@en ;
+    rdfs:label "document order"@en .
+
+xdm:EventB-sequence a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Sequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Classification; claim: subclass item, and a member is an item. An item is a sequence of length one. A sequence is not a member of a sequence. A node keeps its identity when it is a member, and a sequence may repeat an item. The relationship is state-independent. The order of members that are present together is xdm:EventB-sequence-order."@en ;
+    rdfs:label "sequence and item"@en .
+
+xdm:EventB-sequence-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Sequence ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Sequence; class: Shape; claim: order of the members of one sequence. The members are present together. Combining two sequences yields a flat sequence because a sequence is not a member. The shape is not a phase."@en ;
+    rdfs:label "sequence order"@en .
+
+xdm:EventB-namespace-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.6" ;
+    ebcov:clauseNumber "2.7.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ExpandedQName ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ExpandedQName; class: Classification; claim: functional namespace name and local name. A namespace name is a character string compared codepoint by codepoint. It is not required to be a URI or an IRI. The prefix is not part of equality. A relative namespace name is not an error. The relationship is state-independent. An optional rejection is xdm:EventB-namespace-check."@en ;
+    rdfs:label "expanded name"@en .
+
+xdm:EventB-added-types a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.2" ;
+    ebcov:clauseNumber "6.2.3" ;
+    ebcov:clauseNumber "6.3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:untyped ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#untyped; class: Classification; claim: enumeration untyped untypedAtomic. xs:untyped is the type of an element that has not been validated, and its base is anyType. xs:untypedAtomic is the atomic type of text that has not been given a more specific type, and its base is anyAtomicType. An element built from an infoset has type untyped, nilled false, and is-id false. An attribute built from an infoset has type untypedAtomic. The relationship is state-independent. No further derivation is added."@en ;
+    rdfs:label "untyped types"@en .
+
+xdm:EventB-item-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.5" ;
+    ebcov:clauseNumber "2.7.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Item ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Item; class: Classification; claim: disjoint node, function item, and atomic value. An item is one of those three, and the three are pairwise disjoint. An atomic value is the datatype owner's individual. The relationship is state-independent."@en ;
+    rdfs:label "item partition"@en .
+
+xdm:EventB-string-value a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.7.6" ;
+    ebcov:clauseNumber "5.12" ;
+    ebcov:clauseNumber "5.14" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "H.12" ;
+    ebcov:clauseNumber "H.14" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional string value and typed value. The string value of a document or element is the concatenation of the string values of its text descendants, or the empty string. An infoset-built typed value is that string as untyped atomic. xdm:stringValue and xdm:typedValue stay the links. xsddt:denotes stays the lexical mapping and is not turned into a phase. Datatype assessment is not imported and is not restated. The relationship is state-independent."@en ;
+    rdfs:label "string value and typed value"@en .
+
+xdm:EventB-function-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:FunctionItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#FunctionItem; class: Classification; claim: subclass item. A function item is an item that can be called. The callable body is not part of the class. The relationship is state-independent. The call is xdm:EventB-function-call."@en ;
+    rdfs:label "function item"@en .
+
+xdm:EventB-map-item a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:MapItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#MapItem; class: Classification; claim: subclass function item, functional entry. A map is a function item that pairs each atomic key with one value. The value may be a sequence. The relationship is state-independent."@en ;
+    rdfs:label "map item"@en .
+
+xdm:EventB-array a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.8.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ArrayItem ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ArrayItem; class: Classification; claim: subclass function item, disjoint map. An array is a function item. A member may be a sequence and is not flattened. The relationship is state-independent."@en ;
+    rdfs:label "array item"@en .
+
+xdm:EventB-node-kinds a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:clauseNumber "6.5" ;
+    ebcov:clauseNumber "6.6" ;
+    ebcov:clauseNumber "6.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: disjoint document, element, attribute, namespace, processing instruction, comment, and text. Every node is one of the seven kinds. A node is not an information item, not an XML element, and not an XPath 1.0 node. The relationship is state-independent."@en ;
+    rdfs:label "seven node kinds"@en .
+
+xdm:EventB-tree-constraints a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: cardinality of children, attributes, and parent. Children are element, processing-instruction, comment, or text nodes. Attribute names on one element are distinct. Parent and child agree, except that attributes and namespace nodes are not children. A parentless element is among nobody's children. There is at most one parent. The links stay xdm:children, xdm:attributes, xdm:namespaceNodes, and xdm:parent. The relationship is state-independent. Dropping an empty text node is xdm:EventB-discard."@en ;
+    rdfs:label "tree constraints"@en .
+
+xdm:EventB-no-cycle a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ElementNode; class: Shape; claim: cycle of a node with itself as parent or child. An element is not its own child or its own parent. The nodes would be present together. The shape is not a phase."@en ;
+    rdfs:label "no self-parent"@en .
+
+xdm:EventB-document-permissive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Classification; claim: cardinality not the infoset document. A document node may be empty, may have more than one element child, and may have text children. The information set's stricter cardinalities are not restated. The relationship is state-independent."@en ;
+    rdfs:label "permissive document node"@en .
+
+xdm:EventB-unparsed-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.15" ;
+    ebcov:clauseNumber "5.16" ;
+    ebcov:clauseNumber "6.1" ;
+    ebcov:clauseNumber "H.15" ;
+    ebcov:clauseNumber "H.16" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Classification; claim: cardinality one unparsed entity per name. The public and system identifier accessors read that collection. A missing name returns no value. The relationship is state-independent. Which declaration XML keeps is xdm:EventB-first-unparsed."@en ;
+    rdfs:label "unparsed entity cardinality"@en .
+
+xdm:EventB-qname-binding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class in this repository declares clause 3.3.3, so there is no closure document. The documents under ontology/ are https://hiltonroscoe.com/ns/gufo/xdm# and https://hiltonroscoe.com/ns/gufo/xdm#data-model. The consistency constraints on prefixes of qualified names, and the xs:QName and xs:NOTATION value spaces, are not given a carrier here. Equality of expanded names without the prefix is xdm:EventB-namespace-name. https://hiltonroscoe.com/ns/gufo/xsddt#builtins is not imported."@en ;
+    rdfs:label "qualified name constraints"@en .
+
+xdm:EventB-content-limits a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6.5" ;
+    ebcov:clauseNumber "6.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:CommentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#CommentNode; class: Classification; claim: functional content. A comment does not contain two adjacent hyphens and does not end with a hyphen. A processing-instruction target is an NCName and its content does not contain the closing marker. A namespace node is not named xmlns and its string value is not the xmlns namespace. The relationship is state-independent."@en ;
+    rdfs:label "comment, instruction, and namespace limits"@en .
+
+xdm:EventB-attributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.1" ;
+    ebcov:clauseNumber "H.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ElementNode; class: Classification; claim: functional attributes. The accessor returns the attribute nodes of an element and the empty sequence for every other kind. The link is state-independent. Order is xdm:EventB-order-undetermined."@en ;
+    rdfs:label "attributes accessor"@en .
+
+xdm:EventB-base-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.2" ;
+    ebcov:clauseNumber "H.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional base URI. The accessor returns the base URI literal, or the parent's when a comment or text node has a parent, or no value. The link is state-independent. Retrieval is xdm:EventB-base-retrieval."@en ;
+    rdfs:label "base URI accessor"@en .
+
+xdm:EventB-children a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.3" ;
+    ebcov:clauseNumber "H.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional children. The accessor returns the child nodes of a document or element and the empty sequence for every other kind. The link is state-independent. Building that sequence is xdm:EventB-children-sequence."@en ;
+    rdfs:label "children accessor"@en .
+
+xdm:EventB-document-uri a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.4" ;
+    ebcov:clauseNumber "H.4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:DocumentNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#DocumentNode; class: Classification; claim: functional document URI. The accessor returns the absolute URI of a document node when that URI is known, and no value otherwise. The link is state-independent. The round trip is xdm:EventB-doc-roundtrip."@en ;
+    rdfs:label "document URI accessor"@en .
+
+xdm:EventB-is-id a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.5" ;
+    ebcov:clauseNumber "6.3" ;
+    ebcov:clauseNumber "H.5" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:AttributeNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#AttributeNode; class: Classification; claim: functional is-id. The accessor is true for an attribute named xml:id, and true for an attribute whose type is ID. An element built from an infoset has is-id false. xdm:XmlIdAttributeNode is the attribute whose value is true. It is not the xml:id mode. The link is state-independent. The processing step is xdm:EventB-xmlid-processing."@en ;
+    rdfs:label "is-id accessor"@en .
+
+xdm:EventB-is-idrefs a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.6" ;
+    ebcov:clauseNumber "H.6" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional is-idrefs. The accessor is true when the type or a typed value is IDREF or IDREFS, including a list of length one and a union whose actual value is IDREF. It is false for an element built from an infoset. The link is state-independent."@en ;
+    rdfs:label "is-idrefs accessor"@en .
+
+xdm:EventB-namespace-nodes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.7" ;
+    ebcov:clauseNumber "6.4" ;
+    ebcov:clauseNumber "H.7" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ElementNode; class: Classification; claim: functional namespace nodes. The accessor returns the in-scope namespace nodes of an element, including the xml prefix, and the empty sequence for every other kind. A namespace node is not a child. The link is state-independent. Whether the nodes are exposed is xdm:EventB-namespace-axis."@en ;
+    rdfs:label "namespace nodes accessor"@en .
+
+xdm:EventB-nilled a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.8" ;
+    ebcov:clauseNumber "H.8" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:ElementNode ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#ElementNode; class: Classification; claim: functional nilled. The accessor is false for an element built from an infoset and has no value for every other kind. The link is state-independent. A schema nil is xdm:EventB-psvi-types."@en ;
+    rdfs:label "nilled accessor"@en .
+
+xdm:EventB-node-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.10" ;
+    ebcov:clauseNumber "H.10" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional node name. The accessor returns the expanded name of an element, attribute, processing instruction, or namespace prefix, and no value for a document, comment, or text node. The link is state-independent."@en ;
+    rdfs:label "node name accessor"@en .
+
+xdm:EventB-parent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.11" ;
+    ebcov:clauseNumber "H.11" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional parent. The accessor returns the one parent, and no value for a document node or a parentless node. The link is state-independent."@en ;
+    rdfs:label "parent accessor"@en .
+
+xdm:EventB-type-name a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5.13" ;
+    ebcov:clauseNumber "H.13" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:Node ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#Node; class: Classification; claim: functional type name. The accessor returns the expanded name of the type annotation. The name is not the datatype individual. The link is state-independent. Schema assignment is xdm:EventB-psvi-types."@en ;
+    rdfs:label "type name accessor"@en .
+
+xdm:EventB-required-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:InfosetConstruction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; class: Classification; claim: enumeration of the infoset properties construction reads. Appendix A lists the information items and properties a producer exposes, and every other infoset property is ignored. Those items are present together. The list is not a phase. The information set has no Event-B model and is not restated."@en ;
+    rdfs:label "required infoset properties"@en .
+
+xdm:EventB-result-links a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:clauseNumber "4" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xdm:InfosetConstruction ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xdm#InfosetConstruction; class: Classification; claim: functional result node, source item, source node, and result item. Each link joins a mapping individual to one node or one information item. The individuals stay distinct. The links are not phases. The before and after of building are xdm:EventB-construct and xdm:EventB-map."@en ;
+    rdfs:label "construction and mapping links"@en .

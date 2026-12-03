@@ -1,0 +1,39 @@
+machine TextDiscard_flag /* Superposition. phase is retained. discardedFlag records that the empty node was dropped. The gluing invariant is phase = discarded exactly when discardedFlag is TRUE. */
+
+refines TextDiscard
+
+sees XdmTextDiscard
+
+variables
+  phase /* Retained from TextDiscard. */
+  discardedFlag /* The empty node was dropped. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag discardedFlag∈BOOL
+  @glue phase=discarded⇔discardedFlag=TRUE /* Gluing invariant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ present
+  @init_flag discardedFlag ≔ FALSE
+  end
+
+  event discard /* Same guards as the abstract event. Sets the flag as the phase becomes discarded. */
+  refines discard
+  any node processor empty parented
+  where
+  @grd_phase phase=present
+  @grd_node node∈Node
+  @grd_processor processor∈Processor
+  @grd_empty empty∈BOOL
+  @grd_empty_true empty=TRUE
+  @grd_parented parented∈BOOL
+  @grd_parented_true parented=TRUE
+  then
+  @act_phase phase ≔ discarded
+  @act_flag discardedFlag ≔ TRUE
+  end
+
+end
