@@ -1,0 +1,28 @@
+machine InfosetConstruction /* Construction builds a node from an information item. The two individuals stay distinct. The phase is not the result-node link. */
+
+sees XdmInfosetConstruction
+
+variables
+  phase /* pending, then constructed. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event construct
+  any item node processor
+  where
+  @grd_phase phase=pending
+  @grd_item item∈InformationItem
+  @grd_node node∈Node
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase ≔ constructed
+  end
+
+end

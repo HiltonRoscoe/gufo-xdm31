@@ -1,0 +1,16 @@
+context XdmInfosetMapping /* Carriers of the mapping from a node back to an information item. Phase names are machine state, not a gUFO class. The node and the item stay distinct. */
+
+sets
+  Node /* The node that is mapped. */
+  InformationItem /* The information item the mapping builds. Not the node. */
+  Processor /* The data-model processor. Distinct from the mapping. */
+  Phase
+
+constants
+  pending
+  mapped
+
+axioms
+  @phases partition(Phase,{pending},{mapped}) /* pending before an item is built, mapped after it. */
+
+end

@@ -1,0 +1,28 @@
+machine InfosetMapping /* A node maps to an information item. The two individuals stay distinct. The phase is not the result-item link. The document-node failure is not a guard here. */
+
+sees XdmInfosetMapping
+
+variables
+  phase /* pending, then mapped. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event map
+  any node item processor
+  where
+  @grd_phase phase=pending
+  @grd_node node∈Node
+  @grd_item item∈InformationItem
+  @grd_processor processor∈Processor
+  then
+  @act_phase phase ≔ mapped
+  end
+
+end
